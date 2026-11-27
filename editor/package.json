@@ -2,7 +2,7 @@
   "name": "blyx-label-consensus",
   "displayName": "Label Consensus for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Require a second independent host-provided label to agree or route the sample for adjudication.",
   "license": "MIT",
   "engines": {

@@ -1,10 +1,12 @@
 # Label Consensus
 
-![Package logo](vendor/label_consensus/assets/logo.png)
+![Andean cock-of-the-rock](vendor/label_consensus/assets/logo.png)
 
 Require a second independent host-provided label to agree or route the sample for adjudication.
 
-Machine learning and evaluation · framework · 0.1.1
+Machine learning and evaluation · framework · 0.1.2
+
+Framework bird: Andean cock-of-the-rock.
 
 ## Drive the workflow
 
@@ -37,10 +39,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo label_consensus@0.1.1
+nest demo label_consensus@0.1.2
 blyxc native-run label_consensus-demo/main.blyx
 ```
 
-Install with `nest add label_consensus@0.1.1` and import `vendor::label_consensus::label_consensus`.
+Install with `nest add label_consensus@0.1.2` and import `vendor::label_consensus::label_consensus`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
