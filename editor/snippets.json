@@ -1,0 +1,27 @@
+{
+  "label_consensus_start": {
+    "prefix": "label_consensus_start",
+    "body": "label_consensus_start()",
+    "description": "Label Consensus \u00b7 Require a second independent host-provided label to agree or route the sample for adjudication."
+  },
+  "label_consensus_step": {
+    "prefix": "label_consensus_step",
+    "body": "label_consensus_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Label Consensus \u00b7 Require a second independent host-provided label to agree or route the sample for adjudication."
+  },
+  "label_consensus_command": {
+    "prefix": "label_consensus_command",
+    "body": "label_consensus_command(${1:snapshot})",
+    "description": "Label Consensus \u00b7 Require a second independent host-provided label to agree or route the sample for adjudication."
+  },
+  "label_consensus_replay": {
+    "prefix": "label_consensus_replay",
+    "body": "label_consensus_replay(${1:events}, ${2:values})",
+    "description": "Label Consensus \u00b7 Require a second independent host-provided label to agree or route the sample for adjudication."
+  },
+  "Import label_consensus": {
+    "prefix": "use_label_consensus",
+    "body": "use vendor::label_consensus::label_consensus;",
+    "description": "Import the installed Label Consensus module"
+  }
+}

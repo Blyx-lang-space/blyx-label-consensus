@@ -1,0 +1,4 @@
+request_blind_vote
+request_adjudication
+write_ruling
+erase_consensus
