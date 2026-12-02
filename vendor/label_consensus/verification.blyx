@@ -1,0 +1,53 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use label_consensus;
+
+pub fn label_consensus_verify_install() -> i64 {
+    let mut state = label_consensus_start();
+    state = label_consensus_step(state, "first", 3.0);
+    if (label_consensus_command(state)) != "request_blind_vote" { return 1; }
+    state = label_consensus_step(state, "vote", 4.0);
+    if (label_consensus_command(state)) != "request_adjudication" { return 2; }
+    state = label_consensus_step(state, "rule", 4.0);
+    if (label_consensus_command(state)) != "write_ruling" { return 3; }
+    state = label_consensus_step(state, "reopen", 0.0);
+    if (label_consensus_command(state)) != "erase_consensus" { return 4; }
+    if (len(label_consensus_step([], "bad", 0.0))) != 0 { return 5; }
+    if (label_consensus_command(label_consensus_step(label_consensus_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(label_consensus_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "first");
+    events = args_push(events, "vote");
+    events = args_push(events, "rule");
+    events = args_push(events, "reopen");
+    if (label_consensus_command(label_consensus_replay(events, [3, 4, 4, 0]))) != "erase_consensus" { return 8; }
+    let branch_0 = label_consensus_step([0, 0, 0], "first", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && label_consensus_command(branch_0) == "request_blind_vote") != true { return 9; }
+    let branch_1 = label_consensus_step([1, 0, 0], "vote", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && label_consensus_command(branch_1) == "write_consensus") != true { return 10; }
+    let branch_2 = label_consensus_step([1, 0, 0], "vote", 1.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && label_consensus_command(branch_2) == "request_adjudication") != true { return 11; }
+    let branch_3 = label_consensus_step([3, 0, 0], "rule", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && label_consensus_command(branch_3) == "write_ruling") != true { return 12; }
+    let branch_4 = label_consensus_step([2, 0, 0], "reopen", 0.0);
+    if (at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && label_consensus_command(branch_4) == "erase_consensus") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn label_consensus_check_name(code: i64) -> str {
+    if code == 1 { return "first 3.0: request_blind_vote"; }
+    if code == 2 { return "vote 4.0: request_adjudication"; }
+    if code == 3 { return "rule 4.0: write_ruling"; }
+    if code == 4 { return "reopen 0.0: erase_consensus"; }
+    if code == 5 { return "len(label_consensus_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "label_consensus_command(label_consensus_step(label_consensus_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(label_consensus_replay(args_new(), [1]))"; }
+    if code == 8 { return "label_consensus_command(label_consensus_replay(events, [3, 4, 4, 0]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && label_consensus_command(branch_0) == \"request_blind_vote\""; }
+    if code == 10 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && label_consensus_command(branch_1) == \"write_consensus\""; }
+    if code == 11 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && label_consensus_command(branch_2) == \"request_adjudication\""; }
+    if code == 12 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && label_consensus_command(branch_3) == \"write_ruling\""; }
+    if code == 13 { return "at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && label_consensus_command(branch_4) == \"erase_consensus\""; }
+    ""
+}
