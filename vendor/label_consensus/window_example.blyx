@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use label_consensus;
+
+fn main() {
+    let initial = label_consensus_cursor();
+    let first = label_consensus_replay_window(initial, 0, args_push(args_new(), "first"), [3.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "first"), "vote"), "rule"), "reopen");
+    let values = [3.0, 4.0, 4.0, 0.0];
+    let finished = label_consensus_replay_window(first, 0, remaining, values);
+    let repeated = label_consensus_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(label_consensus_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
